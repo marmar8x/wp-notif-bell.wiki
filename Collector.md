@@ -256,3 +256,36 @@ $collector->target_by_user($user);
 // show all notification only after user registered!
 $collector->user($user)->register_base();
 ```
+
+## get_count()
+
+Receiving the number of filtered notifications in the collector! It will be helpful when you don't want to change the mode selector to COUNT.
+
+return: `int`
+
+```php
+$collector->target_by_user( wp_get_current_user() );
+
+// count of all user notifs
+echo $collector->get_count();
+```
+The following code changes the selector mode. After this, it will no longer be possible to receive notifications because the receiving mode will change to `SELECT COUNT`:
+```php
+$collector->target_by_user( wp_get_current_user() );
+
+$collector->select()->count();
+
+echo (int) $collector->get_var();
+```
+
+## has()
+
+Check the existence of notifications with the available settings.
+
+return: `boolean`
+
+```php
+if ($collector->has()) {
+    echo "{$collector->get_count()} notifs found!";
+}
+```
