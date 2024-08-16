@@ -20,7 +20,7 @@ if ($sender->is_sent()) {
 }
 ```
 
-## set_sender(`string` $sender) *****
+## set_sender(`string` $sender) **\***
 
 Determining the sender's name
 
@@ -88,7 +88,7 @@ return: `string`
 echo $sender->get_format();
 ```
 
-## set_title(`string` $title) *****
+## set_title(`string` $title) **\***
 
 Determining the notif title.
 
@@ -141,6 +141,73 @@ Get the notif tags.
 return: `Array<string>`
 
 ```php
-echo $sender->get_tags();
+$sender->get_tags();
 ```
+
+## set_data(`Array<Data>` $data)
+
+Data are pieces of information that you can inject into your notification. This information can include images, code, and various other details. This information can later be received and inserted when displaying the notification.
+
+$data: `Array<Data>`
+
+return: `self`
+
+```php
+$sender->set_data([
+    wpnb_data_ins('image', 'https://uri.com/image.png'),
+    wpnb_data_ins('sub-type', 'Golden')
+]);
+```
+
+## add_data(`Data` $data)
+
+Add a data to notif.
+
+$data: `Data`
+
+return: `self`
+
+```php
+$sender->add_data( wpnb_data_ins('data-key', 'any value that you like in any format') );
+```
+
+## get_tags()
+
+Get the notif data.
+
+return: `Array<Data>`
+
+```php
+$sender->get_data();
+```
+
+## set_content(`string` $content) **\***
+
+Determining the notif content.
+
+$content: `string`
+
+return: `self`
+
+```php
+$sender->set_content('<b>Lcv:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.');
+```
+
+## set_receivers( `Array<Receiver>` $receivers ) **\***
+
+Setting up the list of recipients! Recipients must be entered in a way that you can definitely collect them when using the collector.
+
+$receivers: `Array<Receiver>`
+
+return: `self`
+
+```php
+$sender->set_receivers([
+    wpnb_receiver_ins('user-id', '23441'),
+    wpnb_receiver_ins('user-mail', 'in@gm.com')
+]);
+```
+
+
+
 
