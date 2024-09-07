@@ -10,6 +10,16 @@ $sender = new \Irmmr\WpNotifBell\Notif\Sender;
 
 Using `ResultTrait`, `DateTrait`.
 
+## get_errors()
+
+Get the sender errors.
+
+return: `Stack`
+
+```php
+$sender->errors();
+```
+
 ## set_sender(`string` $sender) **\***
 
 Determining the sender's name
@@ -56,7 +66,7 @@ echo $sender->get_date();
 
 ## set_format(`string` $format)
 
-Determining the sender's name
+Determining the text format.
 
 default: `pure-text`
 
@@ -262,5 +272,4 @@ if ($sender->is_sent()) {
     echo 'sent!';
 }
 ```
-
 
