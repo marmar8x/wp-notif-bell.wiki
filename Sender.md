@@ -8,17 +8,7 @@ $sender = wpnb_sender();
 $sender = new \Irmmr\WpNotifBell\Notif\Sender;
 ```
 
-## is_sent()
-
-Check whether the notification has been sent or not?
-
-return: `boolean`
-
-```php
-if ($sender->is_sent()) {
-    echo 'sent!';
-}
-```
+Using `ResultTrait`, `DateTrait`.
 
 ## set_sender(`string` $sender) **\***
 
@@ -193,6 +183,16 @@ return: `self`
 $sender->set_content('<b>Lcv:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.');
 ```
 
+## get_content()
+
+Get the notif content.
+
+return: `string`
+
+```php
+$sender->get_content();
+```
+
 ## set_receivers( `Array<Receiver>` $receivers ) **\***
 
 Setting up the list of recipients! Recipients must be entered in a way that you can definitely collect them when using the collector.
@@ -208,6 +208,59 @@ $sender->set_receivers([
 ]);
 ```
 
+## add_receiver( `Receiver` $receiver )
 
+Add a receiver to list.
+
+$receiver: `Receiver`
+
+return: `self`
+
+```php
+$sender->add_receiver( wpnb_receiver_ins('user-role', 'author') );
+```
+
+
+## get_receivers()
+
+Get the list of notif receivers.
+
+return: `Array<Receiver>`
+
+```php
+$sender->get_receivers();
+```
+
+## get_key()
+
+Get the notification key after send process.
+
+return: `string`
+
+```php
+$sender->get_key();
+```
+
+## send() **\***
+
+Send notif.
+
+return: `void`
+
+```php
+$sender->send();
+```
+
+## is_sent()
+
+Check whether the notification has been sent or not?
+
+return: `boolean`
+
+```php
+if ($sender->is_sent()) {
+    echo 'sent!';
+}
+```
 
 
