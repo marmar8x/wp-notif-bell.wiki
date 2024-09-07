@@ -10,6 +10,15 @@ $updater = new \Irmmr\WpNotifBell\Notif\Updater;
 
 Using `ResultTrait`, `DateTrait`.
 
+> There is an important point in using the update that you should pay close attention to. If you make settings and process without targeting a specific notification, the settings can affect all notifications.
+
+```php
+$updater->set_title('my title')
+    ->run();
+```
+
+!! The above command changes the title of all notifications to "my title".
+
 ## get_errors()
 
 Get the updater errors.
