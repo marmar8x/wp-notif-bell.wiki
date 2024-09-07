@@ -19,7 +19,7 @@ $updater->set_title('my title')
 
 !! The above command changes the title of all notifications to "my title".
 
-## get_errors()
+## errors()
 
 Get the updater errors.
 
