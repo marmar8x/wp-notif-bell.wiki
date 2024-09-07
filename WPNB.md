@@ -26,21 +26,13 @@ $notifs    = $collector->fetch();
 
   <div class="dropdown-menu p-1" style="width: 350px;">
     <ul class="list-group list-group-flush">
- 
-      <li class="list-group-item d-flex justify-content-between align-items-between">
-        New login identified.
-        <span class="badge text-bg-danger rounded-pill">12 min ago</span>
-      </li>
 
+      <?php foreach ($notifs as $notif): ?>
       <li class="list-group-item d-flex justify-content-between align-items-between">
-        Your email has been verified.
-        <span class="badge text-bg-primary rounded-pill">2 days ago</span>
+        <?= $notif->title ?>
+        <span class="badge text-bg-danger rounded-pill"><?= $notif->send_date ?></span>
       </li>
-
-      <li class="list-group-item d-flex justify-content-between align-items-between">
-        Welcome to the site!
-        <span class="badge text-bg-primary rounded-pill">1 month ago</span>
-      </li>
+      <?php endforeach; ?>
 
     </ul>
   </div>
