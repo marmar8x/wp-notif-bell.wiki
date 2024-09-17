@@ -52,7 +52,7 @@ $key: `string`    key [slug]
 return: `self`
 
 ```php
-$updater->find_by_key( 'KEY' );
+$remover->find_by_key( 'KEY' );
 ```
 
 ## is_removed()
@@ -62,7 +62,7 @@ Check whether the notification has been removed or not?
 return: `boolean`
 
 ```php
-if ($updater->is_removed()) {
+if ($remover->is_removed()) {
     echo 'Removed!';
 }
 ```
