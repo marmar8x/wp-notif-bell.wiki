@@ -12,7 +12,7 @@ The most important and fundamental part for implementation is the display of not
 
 - Remover class: https://github.com/marmar8x/wp-notif-bell/wiki/Remover
 
-- Assets guide: https://github.com/marmar8x/wp-notif-bell/wiki/Remover
+- Assets guide: https://github.com/marmar8x/wp-notif-bell/wiki/Assets
 
 - Examples: https://github.com/marmar8x/wp-notif-bell/wiki/Examples
 
