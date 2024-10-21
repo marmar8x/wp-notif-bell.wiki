@@ -54,7 +54,7 @@ If you want notifications to be sent for various events on your website, you nee
  * @param WP_Comment $comment    Comment object.
  */
 add_action('transition_comment_status', function ($new_status, $old_status, $comment) {
-    if ($new_status !== 'approved' || !pm_wpnb_is_enable() || !$comment instanceof WP_Comment) {
+    if ($new_status !== 'approved' || !$comment instanceof WP_Comment) {
         return;
     }
 
