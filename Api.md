@@ -3,6 +3,8 @@
 
 ### wpnb_add_seen
 
+Set a single notification status to seen.
+
 | Param    | Value                     |
 |----------| ------------------------- |
 | notif_id | integer                   |
@@ -12,19 +14,25 @@
 
 ### **GET** `wpnb/v1/eye/`
 
+Get notifications status: `seen` \| `unseen`
+
 | Param    | Type                | Required |
 |----------| ------------------- | -------- |
 | id       | array\<int\> \| int | yes      |
 
 ### **POST\|PATCH\|PUT** `wpnb/v1/eye/`
 
+Set notifications status: `seen` \| `unseen` \| `seen-all` \| `unseen-all`
+
 | Param  | Type                             | Required | Default | Details                                                                             |
 |--------| -------------------------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
 | action | seen-all \| unseen-all \| set    | no       | set     | use just in list                                                                    |
 | data   | array\<{ [key: int]: boolean }\> | no       | []      | key: notification id <br/> value\<boolean\>: `true` for seen and `false` for unseen |
 
+
 ### **GET** `wpnb/v1/notifs/`
 
+Get user notifications.
 
 | Param      | Type                      | Required | Default | Details                                            |
 |----------- | ------------------------- | -------- | ------- | -------------------------------------------------- |
